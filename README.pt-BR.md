@@ -23,15 +23,15 @@ Requer GNOME Shell 51 (testado no Ubuntu 26.10).
 
 ```bash
 # a partir do zip de release, ou clonando este repo:
-unzip muse-assistant-gnome-shell.zip -d ~/.local/share/gnome-shell/extensions/muse-assistant@kosh.local
-glib-compile-schemas ~/.local/share/gnome-shell/extensions/muse-assistant@kosh.local/schemas/
-gnome-extensions enable muse-assistant@kosh.local
+unzip muse-assistant-gnome-shell.zip -d ~/.local/share/gnome-shell/extensions/muse-assistant@koshnarek.com
+glib-compile-schemas ~/.local/share/gnome-shell/extensions/muse-assistant@koshnarek.com/schemas/
+gnome-extensions enable muse-assistant@koshnarek.com
 ```
 
 Depois faça logout/login (ou reinicie o GNOME Shell) e configure o nome:
 
 ```bash
-gnome-extensions prefs muse-assistant@kosh.local
+gnome-extensions prefs muse-assistant@koshnarek.com
 ```
 
 ## Preferências
@@ -70,7 +70,7 @@ A interface segue o idioma do sistema, via Gettext:
 
 - **Inglês** é o idioma-fonte: as strings estão em inglês no código
 - **Português (Brasil)** está traduzido em `po/pt_BR.po`; o `.mo` compilado
-  em `locale/pt_BR/LC_MESSAGES/muse-assistant@kosh.local.mo` é gerado na
+  em `locale/pt_BR/LC_MESSAGES/muse-assistant@koshnarek.com.mo` é gerado na
   hora de montar o pacote e não vai para o repo
 
 Para compilar as traduções (sem precisar do `msgfmt` instalado):
@@ -79,7 +79,7 @@ Para compilar as traduções (sem precisar do `msgfmt` instalado):
 python3 tools/compile-translations.py
 ```
 
-Para traduzir para outro idioma, copie `po/muse-assistant@kosh.local.pot`
+Para traduzir para outro idioma, copie `po/muse-assistant@koshnarek.com.pot`
 para `po/<idioma>.po`, traduza os `msgstr`, rode o script acima e o `.mo`
 gerado em `locale/<idioma>/LC_MESSAGES/` já é incluído no pacote.
 
@@ -87,13 +87,13 @@ gerado em `locale/<idioma>/LC_MESSAGES/` já é incluído no pacote.
 
 | Arquivo | Papel |
 | --- | --- |
-| `metadata.json` | Nome, UUID `muse-assistant@kosh.local`, Shell 51, schema de settings |
+| `metadata.json` | Nome, UUID `muse-assistant@koshnarek.com`, Shell 51, schema de settings |
 | `extension.js` | Botão no painel e menu |
 | `prefs.js` | Preferências (nome do assistente, abrir como app) |
 | `stylesheet.css` | Visual do botão |
 | `icon.svg` | Balão de chat |
 | `schemas/org.gnome.shell.extensions.muse-assistant.gschema.xml` | Configurações (GSettings) |
 | `Makefile` | Monta o zip (`make pack`), instala (`make install`) e checa (`make check`) |
-| `locale/pt_BR/LC_MESSAGES/muse-assistant@kosh.local.mo` | Tradução pt_BR compilada (gerada, não vai para o repo) |
+| `locale/pt_BR/LC_MESSAGES/muse-assistant@koshnarek.com.mo` | Tradução pt_BR compilada (gerada, não vai para o repo) |
 | `po/` | Fontes de tradução (`.pot` + `pt_BR.po`) |
 | `tools/compile-translations.py` | Compila os `.po` em `.mo` sem precisar do `msgfmt` |

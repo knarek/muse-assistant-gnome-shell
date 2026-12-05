@@ -23,15 +23,15 @@ Requires GNOME Shell 51 (tested on Ubuntu 26.10).
 
 ```bash
 # from the release zip, or by cloning this repo:
-unzip muse-assistant-gnome-shell.zip -d ~/.local/share/gnome-shell/extensions/muse-assistant@kosh.local
-glib-compile-schemas ~/.local/share/gnome-shell/extensions/muse-assistant@kosh.local/schemas/
-gnome-extensions enable muse-assistant@kosh.local
+unzip muse-assistant-gnome-shell.zip -d ~/.local/share/gnome-shell/extensions/muse-assistant@koshnarek.com
+glib-compile-schemas ~/.local/share/gnome-shell/extensions/muse-assistant@koshnarek.com/schemas/
+gnome-extensions enable muse-assistant@koshnarek.com
 ```
 
 Then log out and back in (or restart GNOME Shell) and set the name:
 
 ```bash
-gnome-extensions prefs muse-assistant@kosh.local
+gnome-extensions prefs muse-assistant@koshnarek.com
 ```
 
 ## Preferences
@@ -84,7 +84,7 @@ The interface follows the system language, via Gettext:
 
 - **English** is the source language: strings are in English in the code
 - **Portuguese (Brazil)** is translated in `po/pt_BR.po`; the compiled
-  `.mo` in `locale/pt_BR/LC_MESSAGES/muse-assistant@kosh.local.mo` is
+  `.mo` in `locale/pt_BR/LC_MESSAGES/muse-assistant@koshnarek.com.mo` is
   generated when building the package and is not committed to the repo
 
 To compile the translations (without needing `msgfmt` installed):
@@ -93,7 +93,7 @@ To compile the translations (without needing `msgfmt` installed):
 python3 tools/compile-translations.py
 ```
 
-To translate to another language, copy `po/muse-assistant@kosh.local.pot`
+To translate to another language, copy `po/muse-assistant@koshnarek.com.pot`
 to `po/<language>.po`, translate the `msgstr` entries, run the script above,
 and the generated `.mo` in `locale/<language>/LC_MESSAGES/` is included in
 the package.
@@ -102,7 +102,7 @@ the package.
 
 | File | Role |
 | --- | --- |
-| `metadata.json` | Name, UUID `muse-assistant@kosh.local`, Shell 51, settings schema |
+| `metadata.json` | Name, UUID `muse-assistant@koshnarek.com`, Shell 51, settings schema |
 | `extension.js` | Panel button and menu |
 | `prefs.js` | Preferences (assistant name, open as app) |
 | `stylesheet.css` | Button styling |
@@ -110,7 +110,7 @@ the package.
 | `schemas/org.gnome.shell.extensions.muse-assistant.gschema.xml` | Settings (GSettings) |
 | `.github/workflows/release.yml` | GitHub Action: creates the tag, builds the zip and publishes the release |
 | `Makefile` | Builds the zip (`make pack`), installs (`make install`) and checks (`make check`) |
-| `locale/pt_BR/LC_MESSAGES/muse-assistant@kosh.local.mo` | Compiled pt_BR translation (generated, not committed) |
+| `locale/pt_BR/LC_MESSAGES/muse-assistant@koshnarek.com.mo` | Compiled pt_BR translation (generated, not committed) |
 | `po/` | Translation sources (`.pot` + `pt_BR.po`) |
 | `tools/compile-translations.py` | Compiles `.po` files to `.mo` without needing `msgfmt` |
 | `README.pt-BR.md` | This README in Portuguese |

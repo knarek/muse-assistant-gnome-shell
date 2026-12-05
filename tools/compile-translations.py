@@ -14,7 +14,7 @@ import re
 import struct
 import sys
 
-DOMAIN = "muse-assistant@kosh.local"
+DOMAIN = "muse-assistant@koshnarek.com"
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 

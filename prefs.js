@@ -3,7 +3,7 @@
  * i18n: UI strings are in English in the code (msgid) and are
  * translated via Gettext. The Portuguese (pt_BR) translation
  * is in po/pt_BR.po, compiled to
- * locale/pt_BR/LC_MESSAGES/muse-assistant@kosh.local.mo.
+ * locale/pt_BR/LC_MESSAGES/muse-assistant@koshnarek.com.mo.
  * The language shown follows the system language.
  */
 

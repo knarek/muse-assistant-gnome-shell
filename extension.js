@@ -11,7 +11,7 @@
  * i18n: as strings da interface estão em inglês no código
  * (msgid) e são traduzidas via Gettext. A tradução para
  * português (pt_BR) está em po/pt_BR.po, compilada em
- * locale/pt_BR/LC_MESSAGES/muse-assistant@kosh.local.mo.
+ * locale/pt_BR/LC_MESSAGES/muse-assistant@koshnarek.com.mo.
  * O idioma exibido segue o idioma do sistema.
  *
  * Não há como ler o nome direto da conta da Muse: a extensão

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schemalist gettext-domain="muse-assistant@kosh.local">
+<schemalist gettext-domain="muse-assistant@koshnarek.com">
   <schema id="org.gnome.shell.extensions.muse-assistant" path="/org/gnome/shell/extensions/muse-assistant/">
     <key name="assistant-name" type="s">
       <default>'Muse'</default>
