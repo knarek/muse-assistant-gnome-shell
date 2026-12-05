@@ -8,6 +8,12 @@
  * Configurações da extensão, e o rótulo e o menu atualizam
  * na hora, sem reinstalar.
  *
+ * i18n: as strings da interface estão em inglês no código
+ * (msgid) e são traduzidas via Gettext. A tradução para
+ * português (pt_BR) está em po/pt_BR.po, compilada em
+ * locale/pt_BR/LC_MESSAGES/muse-assistant@kosh.local.mo.
+ * O idioma exibido segue o idioma do sistema.
+ *
  * Não há como ler o nome direto da conta da Muse: a extensão
  * roda no GNOME Shell, sem login nem API pública da Muse, então
  * a configuração local é o caminho padrão do GNOME para isso.
@@ -21,7 +27,7 @@ import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
-import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
+import { Extension, gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const MUSE_URL = 'https://muse.ai';
 
@@ -51,6 +57,11 @@ function openInBrowser() {
 }
 
 export default class MuseAssistantExtension extends Extension {
+    constructor(metadata) {
+        super(metadata);
+        this.initTranslations();
+    }
+
     _assistantName() {
         const name = this._settings?.get_string('assistant-name')?.trim();
         return name || 'Muse';
@@ -61,11 +72,11 @@ export default class MuseAssistantExtension extends Extension {
         if (this._label)
             this._label.text = name;
         if (this._openItem)
-            this._openItem.label.text = `Abrir ${name} — app`;
+            this._openItem.label.text = _('Open %s — app').format(name);
         if (this._browserItem)
-            this._browserItem.label.text = `Abrir ${name} no navegador`;
+            this._browserItem.label.text = _('Open %s in browser').format(name);
         if (this._aboutItem)
-            this._aboutItem.label.text = `Sobre ${name}`;
+            this._aboutItem.label.text = _('About %s').format(name);
     }
 
     enable() {
@@ -117,7 +128,7 @@ export default class MuseAssistantExtension extends Extension {
         this._aboutItem.connect('activate', () => {
             Main.notify(
                 this._assistantName(),
-                'Sua assistente pessoal. O chat abre em muse.ai, no navegador.'
+                _('Your personal assistant. The chat opens at muse.ai, in the browser.')
             );
         });
         this._indicator.menu.addMenuItem(this._aboutItem);

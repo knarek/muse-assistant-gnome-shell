@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schemalist>
+<schemalist gettext-domain="muse-assistant@kosh.local">
   <schema id="org.gnome.shell.extensions.muse-assistant" path="/org/gnome/shell/extensions/muse-assistant/">
     <key name="assistant-name" type="s">
       <default>'Muse'</default>
-      <summary>Nome do assistente</summary>
-      <description>Nome exibido no botão da barra superior e no menu. Por padrão é Muse; cada pessoa pode colocar o nome do próprio assistente, por exemplo Zora.</description>
+      <summary>Assistant name</summary>
+      <description>Name shown on the top-bar button and in the menu. Defaults to Muse; each person can set the name of their own assistant, for example Zora.</description>
     </key>
     <key name="open-as-app" type="b">
       <default>true</default>
-      <summary>Abrir como app</summary>
-      <description>Se verdadeiro, abre o muse.ai numa janela própria do Chrome/Chromium, sem abas. Se falso, abre numa aba do navegador padrão.</description>
+      <summary>Open as app</summary>
+      <description>If true, opens muse.ai in a dedicated Chrome/Chromium window, without tabs. If false, opens in a tab of the default browser.</description>
     </key>
   </schema>
 </schemalist>

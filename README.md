@@ -49,6 +49,25 @@ local via GSettings é o caminho padrão do GNOME para isso.
 A extensão não guarda senha nem token: só abre o site no navegador, onde o
 login já está salvo.
 
+## Idiomas (i18n)
+
+A interface segue o idioma do sistema, via Gettext:
+
+- **Inglês** é o idioma-fonte: as strings estão em inglês no código
+- **Português (Brasil)** está traduzido em `po/pt_BR.po`; o `.mo` compilado
+  em `locale/pt_BR/LC_MESSAGES/muse-assistant@kosh.local.mo` é gerado na
+  hora de montar o pacote e não vai para o repo
+
+Para compilar as traduções (sem precisar do `msgfmt` instalado):
+
+```bash
+python3 tools/compile-translations.py
+```
+
+Para traduzir para outro idioma, copie `po/muse-assistant@kosh.local.pot`
+para `po/<idioma>.po`, traduza os `msgstr`, rode o script acima e o `.mo`
+gerado em `locale/<idioma>/LC_MESSAGES/` já é incluído no pacote.
+
 ## Arquivos
 
 | Arquivo | Papel |
@@ -59,3 +78,6 @@ login já está salvo.
 | `stylesheet.css` | Visual do botão |
 | `icon.svg` | Balão de chat |
 | `schemas/org.gnome.shell.extensions.muse-assistant.gschema.xml` | Configurações (GSettings) |
+| `locale/pt_BR/LC_MESSAGES/muse-assistant@kosh.local.mo` | Tradução pt_BR compilada (gerada, não vai para o repo) |
+| `po/` | Fontes de tradução (`.pot` + `pt_BR.po`) |
+| `tools/compile-translations.py` | Compila os `.po` em `.mo` sem precisar do `msgfmt` |

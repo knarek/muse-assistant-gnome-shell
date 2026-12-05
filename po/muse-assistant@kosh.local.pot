@@ -1,0 +1,59 @@
+# Muse Assistant — translation template
+# Copyright (C) 2026
+# This file is distributed under the same license as the extension.
+msgid ""
+msgstr ""
+"Project-Id-Version: muse-assistant 5\n"
+"Report-Msgid-Bugs-To: https://github.com/knarek/muse-assistant-gnome-shell/issues\n"
+"POT-Creation-Date: 2026-12-05 10:05-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: extension.js
+msgid "Open %s — app"
+msgstr ""
+
+#: extension.js
+msgid "Open %s in browser"
+msgstr ""
+
+#: extension.js
+msgid "About %s"
+msgstr ""
+
+#: extension.js
+msgid "Your personal assistant. The chat opens at muse.ai, in the browser."
+msgstr ""
+
+#: prefs.js
+msgid "Assistant"
+msgstr ""
+
+#: prefs.js
+msgid "The name is just a local label: it appears on the top-bar button and in the menu. The extension does not read your Muse account."
+msgstr ""
+
+#: prefs.js
+msgid "Assistant name"
+msgstr ""
+
+#: prefs.js
+msgid "Open as app"
+msgstr ""
+
+#: prefs.js
+msgid "A dedicated Chrome/Chromium window, without tabs. Off, it opens in a tab of the default browser."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.muse-assistant.gschema.xml
+msgid "Name shown on the top-bar button and in the menu. Defaults to Muse; each person can set the name of their own assistant, for example Zora."
+msgstr ""
+
+#: schemas/org.gnome.shell.extensions.muse-assistant.gschema.xml
+msgid "If true, opens muse.ai in a dedicated Chrome/Chromium window, without tabs. If false, opens in a tab of the default browser."
+msgstr ""
