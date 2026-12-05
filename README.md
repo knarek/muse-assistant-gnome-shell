@@ -1,97 +1,101 @@
 # Muse — GNOME Shell Extension
 
-Um botão na barra superior do GNOME que abre o chat da Muse (muse.ai).
+A button in the GNOME top bar that opens the Muse chat (muse.ai).
 
-O nome do assistente **não é fixo no código**: ele vem das preferências da
-extensão (GSettings, chave `assistant-name`, padrão `Muse`). Cada pessoa
-coloca o nome do próprio assistente — por exemplo, Zora — nas preferências,
-e o rótulo e o menu atualizam na hora, sem reinstalar.
+The assistant name is **not hardcoded**: it comes from the extension
+preferences (GSettings, key `assistant-name`, default `Muse`). Each person
+sets the name of their own assistant — for example, Zora — in the
+preferences, and the label and menu update immediately, without reinstalling.
 
-## O que faz
+[Leia em português](README.pt-BR.md)
 
-- Botão no painel com um balão de chat lilás (`icon.svg`, original, sem usar o logo da Meta)
-- Menu com:
-  - **Abrir {nome} — app**: janela própria do Chrome/Chromium (`--app=https://muse.ai`), sem abas; cai para o navegador padrão se nenhum Chrome/Chromium/Brave for encontrado
-  - **Abrir {nome} no navegador**: aba no navegador padrão
-  - **Sobre {nome}**
+## What it does
 
-## Instalar
+- Panel button with a lilac chat bubble (`icon.svg`, original artwork, not the Meta logo)
+- Menu with:
+  - **Open {name} — app**: a dedicated Chrome/Chromium window (`--app=https://muse.ai`), without tabs; falls back to the default browser if no Chrome/Chromium/Brave is found
+  - **Open {name} in browser**: a tab in the default browser
+  - **About {name}**
 
-Requer GNOME Shell 51 (testado no Ubuntu 26.10).
+## Install
+
+Requires GNOME Shell 51 (tested on Ubuntu 26.10).
 
 ```bash
-# a partir do zip de release, ou clonando este repo:
+# from the release zip, or by cloning this repo:
 unzip muse-assistant-gnome-shell.zip -d ~/.local/share/gnome-shell/extensions/muse-assistant@kosh.local
 glib-compile-schemas ~/.local/share/gnome-shell/extensions/muse-assistant@kosh.local/schemas/
 gnome-extensions enable muse-assistant@kosh.local
 ```
 
-Depois faça logout/login (ou reinicie o GNOME Shell) e configure o nome:
+Then log out and back in (or restart GNOME Shell) and set the name:
 
 ```bash
 gnome-extensions prefs muse-assistant@kosh.local
 ```
 
-## Preferências
+## Preferences
 
-- **Nome do assistente**: o rótulo do botão e do menu (padrão: `Muse`)
-- **Abrir como app**: ligado, abre numa janela própria; desligado, abre numa aba
+- **Assistant name**: the button and menu label (default: `Muse`)
+- **Open as app**: on, opens in a dedicated window; off, opens in a tab
 
-## Por que o nome não vem da conta da Muse
+## Why the name doesn't come from the Muse account
 
-Não há API pública do assistente pessoal da Muse (muse.ai) que exponha o
-nome do assistente. A Meta Model API (`https://api.meta.ai/v1`) é uma API de
-inferência para os modelos Muse Spark/Wonder — ela serve para construir o
-seu próprio agente, não para ler a identidade do assistente pessoal de
-alguém. A extensão roda no GNOME Shell, sem login, então a configuração
-local via GSettings é o caminho padrão do GNOME para isso.
+There is no public API for the personal Muse assistant (muse.ai) that
+exposes the assistant's name. The Meta Model API (`https://api.meta.ai/v1`)
+is an inference API for the Muse Spark/Wonder models — it is for building
+your own agent, not for reading someone's personal assistant identity.
+The extension runs in GNOME Shell, with no login, so local configuration
+via GSettings is the standard GNOME way to do this.
 
-A extensão não guarda senha nem token: só abre o site no navegador, onde o
-login já está salvo.
+The extension stores no password or token: it only opens the site in the
+browser, where the login is already saved.
 
-## Montar o pacote (build)
+## Building the package
 
 ```bash
-make pack       # gera muse-assistant-gnome-shell.zip (upload do EGO)
-make install    # gera o zip e instala localmente
-make check      # checa o JS, compila traduções e schema, roda o shexli se instalado
-make clean      # apaga os arquivos gerados
+make pack       # builds muse-assistant-gnome-shell.zip (EGO upload)
+make install    # builds the zip and installs it locally
+make check      # checks the JS, compiles translations and schema, runs shexli if installed
+make clean      # removes generated files
 ```
 
-O zip exclui de propósito o `schemas/gschemas.compiled` — o EGO gera ele
-na instalação. Na instalação manual, rode o `glib-compile-schemas` na
-pasta `schemas/` instalada, como em “Instalar” acima.
+The zip deliberately excludes `schemas/gschemas.compiled` — EGO generates
+it on install. On a manual install, run `glib-compile-schemas` on the
+installed `schemas/` directory, as in “Install” above.
 
-## Idiomas (i18n)
+## Languages (i18n)
 
-A interface segue o idioma do sistema, via Gettext:
+The interface follows the system language, via Gettext:
 
-- **Inglês** é o idioma-fonte: as strings estão em inglês no código
-- **Português (Brasil)** está traduzido em `po/pt_BR.po`; o `.mo` compilado
-  em `locale/pt_BR/LC_MESSAGES/muse-assistant@kosh.local.mo` é gerado na
-  hora de montar o pacote e não vai para o repo
+- **English** is the source language: strings are in English in the code
+- **Portuguese (Brazil)** is translated in `po/pt_BR.po`; the compiled
+  `.mo` in `locale/pt_BR/LC_MESSAGES/muse-assistant@kosh.local.mo` is
+  generated when building the package and is not committed to the repo
 
-Para compilar as traduções (sem precisar do `msgfmt` instalado):
+To compile the translations (without needing `msgfmt` installed):
 
 ```bash
 python3 tools/compile-translations.py
 ```
 
-Para traduzir para outro idioma, copie `po/muse-assistant@kosh.local.pot`
-para `po/<idioma>.po`, traduza os `msgstr`, rode o script acima e o `.mo`
-gerado em `locale/<idioma>/LC_MESSAGES/` já é incluído no pacote.
+To translate to another language, copy `po/muse-assistant@kosh.local.pot`
+to `po/<language>.po`, translate the `msgstr` entries, run the script above,
+and the generated `.mo` in `locale/<language>/LC_MESSAGES/` is included in
+the package.
 
-## Arquivos
+## Files
 
-| Arquivo | Papel |
+| File | Role |
 | --- | --- |
-| `metadata.json` | Nome, UUID `muse-assistant@kosh.local`, Shell 51, schema de settings |
-| `extension.js` | Botão no painel e menu |
-| `prefs.js` | Preferências (nome do assistente, abrir como app) |
-| `stylesheet.css` | Visual do botão |
-| `icon.svg` | Balão de chat |
-| `schemas/org.gnome.shell.extensions.muse-assistant.gschema.xml` | Configurações (GSettings) |
-| `Makefile` | Monta o zip (`make pack`), instala (`make install`) e checa (`make check`) |
-| `locale/pt_BR/LC_MESSAGES/muse-assistant@kosh.local.mo` | Tradução pt_BR compilada (gerada, não vai para o repo) |
-| `po/` | Fontes de tradução (`.pot` + `pt_BR.po`) |
-| `tools/compile-translations.py` | Compila os `.po` em `.mo` sem precisar do `msgfmt` |
+| `metadata.json` | Name, UUID `muse-assistant@kosh.local`, Shell 51, settings schema |
+| `extension.js` | Panel button and menu |
+| `prefs.js` | Preferences (assistant name, open as app) |
+| `stylesheet.css` | Button styling |
+| `icon.svg` | Chat bubble |
+| `schemas/org.gnome.shell.extensions.muse-assistant.gschema.xml` | Settings (GSettings) |
+| `Makefile` | Builds the zip (`make pack`), installs (`make install`) and checks (`make check`) |
+| `locale/pt_BR/LC_MESSAGES/muse-assistant@kosh.local.mo` | Compiled pt_BR translation (generated, not committed) |
+| `po/` | Translation sources (`.pot` + `pt_BR.po`) |
+| `tools/compile-translations.py` | Compiles `.po` files to `.mo` without needing `msgfmt` |
+| `README.pt-BR.md` | This README in Portuguese |
