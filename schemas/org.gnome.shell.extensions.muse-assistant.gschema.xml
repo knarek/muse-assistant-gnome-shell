@@ -4,7 +4,7 @@
     <key name="assistant-name" type="s">
       <default>'Muse'</default>
       <summary>Assistant name</summary>
-      <description>Name shown on the top-bar button and in the menu. Defaults to Muse; each person can set the name of their own assistant, for example Zora.</description>
+      <description>Name shown on the top-bar button and in the menu. Defaults to Muse; each person can set the name of their own assistant, for example Nova.</description>
     </key>
     <key name="open-as-app" type="b">
       <default>true</default>

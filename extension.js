@@ -4,7 +4,7 @@
  * (muse.ai). O nome do assistente NÃO é fixo no código: ele vem
  * das preferências da extensão (GSettings, chave
  * "assistant-name", padrão "Muse"). Cada pessoa coloca o nome
- * do próprio assistente — por exemplo, Zora — em
+ * do próprio assistente — por exemplo, Nova — em
  * Configurações da extensão, e o rótulo e o menu atualizam
  * na hora, sem reinstalar.
  *

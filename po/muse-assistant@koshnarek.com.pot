@@ -51,7 +51,7 @@ msgid "A dedicated Chrome/Chromium window, without tabs. Off, it opens in a tab 
 msgstr ""
 
 #: schemas/org.gnome.shell.extensions.muse-assistant.gschema.xml
-msgid "Name shown on the top-bar button and in the menu. Defaults to Muse; each person can set the name of their own assistant, for example Zora."
+msgid "Name shown on the top-bar button and in the menu. Defaults to Muse; each person can set the name of their own assistant, for example Nova."
 msgstr ""
 
 #: schemas/org.gnome.shell.extensions.muse-assistant.gschema.xml

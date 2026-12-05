@@ -6,7 +6,7 @@ Um botão na barra superior do GNOME que abre o chat da Muse (muse.ai).
 
 O nome do assistente **não é fixo no código**: ele vem das preferências da
 extensão (GSettings, chave `assistant-name`, padrão `Muse`). Cada pessoa
-coloca o nome do próprio assistente — por exemplo, Zora — nas preferências,
+coloca o nome do próprio assistente — por exemplo, Nova — nas preferências,
 e o rótulo e o menu atualizam na hora, sem reinstalar.
 
 ## O que faz
