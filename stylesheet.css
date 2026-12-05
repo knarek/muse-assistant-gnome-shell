@@ -1,0 +1,11 @@
+.muse-panel-box {
+    spacing: 6px;
+}
+
+.muse-panel-label {
+    font-weight: bold;
+}
+
+.muse-panel-icon {
+    color: #c084fc;
+}

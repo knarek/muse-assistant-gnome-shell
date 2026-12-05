@@ -1,0 +1,68 @@
+# Muse — GNOME Shell Extension
+
+Um botão na barra superior do GNOME que abre o chat da Muse (muse.ai).
+
+O nome do assistente **não é fixo no código**: ele vem das preferências da
+extensão (GSettings, chave `assistant-name`, padrão `Muse`). Cada pessoa
+coloca o nome do próprio assistente — por exemplo, Zora — nas preferências,
+e o rótulo e o menu atualizam na hora, sem reinstalar.
+
+## O que faz
+
+- Botão no painel com um balão de chat lilás (`icon.svg`, original, sem usar o logo da Meta)
+- Menu com:
+  - **Abrir {nome} — app**: janela própria do Chrome/Chromium (`--app=https://muse.ai`), sem abas; cai para o navegador padrão se nenhum Chrome/Chromium/Brave for encontrado
+  - **Abrir {nome} no navegador**: aba no navegador padrão
+  - **Sobre {nome}**
+
+## Instalar
+
+Requer GNOME Shell 51 (testado no Ubuntu 26.10).
+
+```bash
+# a partir do zip de release, ou clonando este repo:
+unzip muse-assistant-gnome-shell.zip -d ~/.local/share/gnome-shell/extensions/muse-assistant@kosh.local
+glib-compile-schemas ~/.local/share/gnome-shell/extensions/muse-assistant@kosh.local/schemas/
+gnome-extensions enable muse-assistant@kosh.local
+```
+
+Depois faça logout/login (ou reinicie o GNOME Shell) e configure o nome:
+
+```bash
+gnome-extensions prefs muse-assistant@kosh.local
+```
+
+## Preferências
+
+- **Nome do assistente**: o rótulo do botão e do menu (padrão: `Muse`)
+- **Abrir como app**: ligado, abre numa janela própria; desligado, abre numa aba
+
+## Por que o nome não vem da conta da Muse
+
+Não há API pública do assistente pessoal da Muse (muse.ai) que exponha o
+nome do assistente. A Meta Model API (`https://api.meta.ai/v1`) é uma API de
+inferência para os modelos Muse Spark/Wonder — ela serve para construir o
+seu próprio agente, não para ler a identidade do assistente pessoal de
+alguém. A extensão roda no GNOME Shell, sem login, então a configuração
+local via GSettings é o caminho padrão do GNOME para isso.
+
+A extensão não guarda senha nem token: só abre o site no navegador, onde o
+login já está salvo.
+
+## Publicar no extensions.gnome.org
+
+Suba o zip (sem o `schemas/gschemas.compiled`, que é gerado na instalação)
+em https://extensions.gnome.org/upload — ele passa por revisão humana, que
+verifica, entre outras coisas, que `disable()` limpa tudo que `enable()`
+criou.
+
+## Arquivos
+
+| Arquivo | Papel |
+| --- | --- |
+| `metadata.json` | Nome, UUID `muse-assistant@kosh.local`, Shell 51, schema de settings |
+| `extension.js` | Botão no painel e menu |
+| `prefs.js` | Preferências (nome do assistente, abrir como app) |
+| `stylesheet.css` | Visual do botão |
+| `icon.svg` | Balão de chat |
+| `schemas/org.gnome.shell.extensions.muse-assistant.gschema.xml` | Configurações (GSettings) |
