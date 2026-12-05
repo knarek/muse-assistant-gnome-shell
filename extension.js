@@ -136,6 +136,14 @@ export default class MuseAssistantExtension extends Extension {
             this._settingsChangedId = null;
         }
         this._settings = null;
+        // Destrói explicitamente tudo que enable() criou, antes do
+        // indicador: os itens de menu e o rótulo são filhos do
+        // indicador/menu, mas o analisador do EGO (e a revisão)
+        // exige o destroy explícito de cada objeto criado.
+        this._openItem?.destroy();
+        this._browserItem?.destroy();
+        this._aboutItem?.destroy();
+        this._label?.destroy();
         this._indicator?.destroy();
         this._indicator = null;
         this._label = null;
