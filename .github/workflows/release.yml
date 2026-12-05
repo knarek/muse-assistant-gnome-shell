@@ -1,0 +1,108 @@
+# Release: tag + zip for extensions.gnome.org (EGO)
+#
+# How to cut a release:
+#   1. Bump "version" in metadata.json and commit it to main.
+#   2. GitHub -> Actions -> "Release" -> Run workflow (branch: main).
+#   3. The workflow reads the version from metadata.json, creates the
+#      tag v<version> (if it doesn't exist yet), builds the zip with
+#      `make pack`, and publishes a GitHub Release with the zip attached.
+#   4. Download the zip from the release and upload it at
+#      https://extensions.gnome.org/upload
+#
+# It also runs on every tag push (v*), so pushing a tag manually
+# (`git tag v6 && git push origin v6`) builds the same release.
+# Re-running the workflow for a version that already has a tag/release
+# just rebuilds the zip and re-uploads it (with --clobber).
+
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read version from metadata.json
+        id: version
+        run: |
+          VERSION="$(python3 -c "import json; print(json.load(open('metadata.json'))['version'])")"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Extension version: $VERSION (tag v$VERSION)"
+
+      - name: Create tag (workflow_dispatch only)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "Tag $TAG already exists, reusing it."
+          else
+            git tag -a "$TAG" -m "Release $TAG"
+            git push origin "$TAG"
+            echo "Created and pushed tag $TAG."
+          fi
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zip libglib2.0-bin nodejs
+          node --version
+          make --version | head -1
+
+      - name: Build the zip
+        run: make pack
+
+      - name: Check the zip
+        run: |
+          make check
+          pip install -q shexli
+          # EGO-M-004 for GNOME Shell 51 is a known shexli 0.2.1 false
+          # positive (51 is the current stable release, 2026-09-16), so
+          # the check reports it but must not fail the release. Any
+          # other finding fails the build.
+          OUTPUT="$(shexli muse-assistant-gnome-shell.zip || true)"
+          echo "$OUTPUT"
+          OTHER="$(echo "$OUTPUT" | grep -E '^EGO-[A-Z]-[0-9]+' | grep -v 'EGO-M-004' || true)"
+          if [ -n "$OTHER" ]; then
+            echo "::error::shexli found issues other than the known EGO-M-004 false positive"
+            exit 1
+          fi
+
+      - name: Upload the zip as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: muse-assistant-gnome-shell-${{ steps.version.outputs.tag }}
+          path: muse-assistant-gnome-shell.zip
+          if-no-files-found: error
+
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          NOTES="Muse Assistant v$VERSION for GNOME Shell 51.
+
+          Upload muse-assistant-gnome-shell.zip at https://extensions.gnome.org/upload"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists, re-uploading the zip."
+            gh release upload "$TAG" muse-assistant-gnome-shell.zip --clobber
+          else
+            gh release create "$TAG" muse-assistant-gnome-shell.zip \
+              --title "v$VERSION" --notes "$NOTES"
+          fi
