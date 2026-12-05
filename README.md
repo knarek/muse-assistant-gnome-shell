@@ -49,13 +49,6 @@ local via GSettings é o caminho padrão do GNOME para isso.
 A extensão não guarda senha nem token: só abre o site no navegador, onde o
 login já está salvo.
 
-## Publicar no extensions.gnome.org
-
-Suba o zip (sem o `schemas/gschemas.compiled`, que é gerado na instalação)
-em https://extensions.gnome.org/upload — ele passa por revisão humana, que
-verifica, entre outras coisas, que `disable()` limpa tudo que `enable()`
-criou.
-
 ## Arquivos
 
 | Arquivo | Papel |
