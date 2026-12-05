@@ -60,6 +60,20 @@ make check      # checks the JS, compiles translations and schema, runs shexli i
 make clean      # removes generated files
 ```
 
+## Release (tag + zip)
+
+1. Bump `version` in `metadata.json` and commit it to `main`.
+2. GitHub → Actions → **Release** → **Run workflow** (branch: `main`).
+3. The workflow reads the version from `metadata.json`, creates the tag
+   `v<version>` (if it doesn't exist yet), builds the zip with `make pack`,
+   and publishes a GitHub Release with the zip attached.
+4. Download the zip from the release and upload it at
+   https://extensions.gnome.org/upload
+
+Pushing a tag manually (`git tag v6 && git push origin v6`) triggers the
+same build. Re-running the workflow for an existing tag just rebuilds the
+zip and re-uploads it.
+
 The zip deliberately excludes `schemas/gschemas.compiled` — EGO generates
 it on install. On a manual install, run `glib-compile-schemas` on the
 installed `schemas/` directory, as in “Install” above.
@@ -94,6 +108,7 @@ the package.
 | `stylesheet.css` | Button styling |
 | `icon.svg` | Chat bubble |
 | `schemas/org.gnome.shell.extensions.muse-assistant.gschema.xml` | Settings (GSettings) |
+| `.github/workflows/release.yml` | GitHub Action: creates the tag, builds the zip and publishes the release |
 | `Makefile` | Builds the zip (`make pack`), installs (`make install`) and checks (`make check`) |
 | `locale/pt_BR/LC_MESSAGES/muse-assistant@kosh.local.mo` | Compiled pt_BR translation (generated, not committed) |
 | `po/` | Translation sources (`.pot` + `pt_BR.po`) |
