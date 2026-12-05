@@ -49,6 +49,19 @@ local via GSettings é o caminho padrão do GNOME para isso.
 A extensão não guarda senha nem token: só abre o site no navegador, onde o
 login já está salvo.
 
+## Montar o pacote (build)
+
+```bash
+make pack       # gera muse-assistant-gnome-shell.zip (upload do EGO)
+make install    # gera o zip e instala localmente
+make check      # checa o JS, compila traduções e schema, roda o shexli se instalado
+make clean      # apaga os arquivos gerados
+```
+
+O zip exclui de propósito o `schemas/gschemas.compiled` — o EGO gera ele
+na instalação. Na instalação manual, rode o `glib-compile-schemas` na
+pasta `schemas/` instalada, como em “Instalar” acima.
+
 ## Idiomas (i18n)
 
 A interface segue o idioma do sistema, via Gettext:
@@ -78,6 +91,7 @@ gerado em `locale/<idioma>/LC_MESSAGES/` já é incluído no pacote.
 | `stylesheet.css` | Visual do botão |
 | `icon.svg` | Balão de chat |
 | `schemas/org.gnome.shell.extensions.muse-assistant.gschema.xml` | Configurações (GSettings) |
+| `Makefile` | Monta o zip (`make pack`), instala (`make install`) e checa (`make check`) |
 | `locale/pt_BR/LC_MESSAGES/muse-assistant@kosh.local.mo` | Tradução pt_BR compilada (gerada, não vai para o repo) |
 | `po/` | Fontes de tradução (`.pot` + `pt_BR.po`) |
 | `tools/compile-translations.py` | Compila os `.po` em `.mo` sem precisar do `msgfmt` |
