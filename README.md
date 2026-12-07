@@ -9,6 +9,8 @@ preferences, and the label and menu update immediately, without reinstalling.
 
 [Leia em português](README.pt-BR.md)
 
+![Muse extension in the GNOME top bar, with its menu open](screenshot.png)
+
 ## What it does
 
 - Panel button with a lilac chat bubble (`icon.svg`, original artwork, not the Meta logo)
@@ -107,6 +109,7 @@ the package.
 | `prefs.js` | Preferences (assistant name, open as app) |
 | `stylesheet.css` | Button styling |
 | `icon.svg` | Chat bubble |
+| `screenshot.png` | Screenshot used in this README |
 | `schemas/org.gnome.shell.extensions.muse-assistant.gschema.xml` | Settings (GSettings) |
 | `.github/workflows/release.yml` | GitHub Action: creates the tag, builds the zip and publishes the release |
 | `Makefile` | Builds the zip (`make pack`), installs (`make install`) and checks (`make check`) |
@@ -114,3 +117,4 @@ the package.
 | `po/` | Translation sources (`.pot` + `pt_BR.po`) |
 | `tools/compile-translations.py` | Compiles `.po` files to `.mo` without needing `msgfmt` |
 | `README.pt-BR.md` | This README in Portuguese |
+

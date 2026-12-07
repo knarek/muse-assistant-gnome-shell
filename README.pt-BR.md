@@ -9,6 +9,8 @@ extensão (GSettings, chave `assistant-name`, padrão `Muse`). Cada pessoa
 coloca o nome do próprio assistente — por exemplo, Nova — nas preferências,
 e o rótulo e o menu atualizam na hora, sem reinstalar.
 
+![Extensão Muse na barra superior do GNOME, com o menu aberto](screenshot.png)
+
 ## O que faz
 
 - Botão no painel com um balão de chat lilás (`icon.svg`, original, sem usar o logo da Meta)
@@ -92,8 +94,10 @@ gerado em `locale/<idioma>/LC_MESSAGES/` já é incluído no pacote.
 | `prefs.js` | Preferências (nome do assistente, abrir como app) |
 | `stylesheet.css` | Visual do botão |
 | `icon.svg` | Balão de chat |
+| `screenshot.png` | Captura de tela usada neste README |
 | `schemas/org.gnome.shell.extensions.muse-assistant.gschema.xml` | Configurações (GSettings) |
 | `Makefile` | Monta o zip (`make pack`), instala (`make install`) e checa (`make check`) |
 | `locale/pt_BR/LC_MESSAGES/muse-assistant@koshnarek.com.mo` | Tradução pt_BR compilada (gerada, não vai para o repo) |
 | `po/` | Fontes de tradução (`.pot` + `pt_BR.po`) |
 | `tools/compile-translations.py` | Compila os `.po` em `.mo` sem precisar do `msgfmt` |
+
