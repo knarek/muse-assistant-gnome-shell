@@ -57,20 +57,6 @@ próprio agente, não para ler a identidade do assistente pessoal de alguém.
 A extensão roda no GNOME Shell, sem login, então a configuração local via
 GSettings é o caminho padrão do GNOME para isso.
 
-## Desenvolvimento
-
-```sh
-make pack       # gera muse-assistant-gnome-shell.zip (upload no EGO)
-make install    # gera e instala localmente
-make check      # checa sintaxe JS, compila traduções e schema
-make clean      # remove arquivos gerados
-```
-
-As releases são geradas pelo workflow **Release** do GitHub Actions:
-suba a `version` no `metadata.json`, faça commit na `main` e execute o
-workflow. Ele cria a tag `v<version>`, gera o zip e publica uma Release
-no GitHub com o zip anexado, pronto para subir em
-<https://extensions.gnome.org/upload>.
 
 ## Traduções
 

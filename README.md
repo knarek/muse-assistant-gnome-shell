@@ -57,20 +57,6 @@ your own agent, not for reading someone's personal assistant identity.
 The extension runs in GNOME Shell, with no login, so local configuration
 via GSettings is the standard GNOME way to do this.
 
-## Development
-
-```sh
-make pack       # build muse-assistant-gnome-shell.zip (EGO upload)
-make install    # build and install locally
-make check      # syntax-check JS, compile translations and schema
-make clean      # remove generated files
-```
-
-Releases are cut with the **Release** GitHub Actions workflow: bump
-`version` in `metadata.json`, commit to `main`, then run the workflow.
-It creates the `v<version>` tag, builds the zip and publishes a GitHub
-Release with the zip attached, ready to upload at
-<https://extensions.gnome.org/upload>.
 
 ## Translations
 
