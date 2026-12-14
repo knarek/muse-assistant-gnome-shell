@@ -1,25 +1,4 @@
-/* Muse — widget genérico para o GNOME Shell 51
- *
- * Um botão na barra superior do GNOME que abre o chat da Muse
- * (muse.ai). O nome do assistente NÃO é fixo no código: ele vem
- * das preferências da extensão (GSettings, chave
- * "assistant-name", padrão "Muse"). Cada pessoa coloca o nome
- * do próprio assistente — por exemplo, Nova — em
- * Configurações da extensão, e o rótulo e o menu atualizam
- * na hora, sem reinstalar.
- *
- * i18n: as strings da interface estão em inglês no código
- * (msgid) e são traduzidas via Gettext. A tradução para
- * português (pt_BR) está em po/pt_BR.po, compilada em
- * locale/pt_BR/LC_MESSAGES/muse-assistant@koshnarek.com.mo.
- * O idioma exibido segue o idioma do sistema.
- *
- * Não há como ler o nome direto da conta da Muse: a extensão
- * roda no GNOME Shell, sem login nem API pública da Muse, então
- * a configuração local é o caminho padrão do GNOME para isso.
- * Também não guarda senha nem token: só abre o site no
- * navegador, onde o login já está salvo.
- */
+/* Muse button for the GNOME top bar; opens muse.ai. */
 
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -45,7 +24,7 @@ function openAsApp() {
                 GLib.spawn_command_line_async(`${browser} --app=${MUSE_URL}`);
                 return true;
             } catch (e) {
-                // tenta o próximo navegador
+                // try the next browser
             }
         }
     }
@@ -85,11 +64,7 @@ export default class MuseAssistantExtension extends Extension {
         this._indicator = new PanelMenu.Button(0.0, this.metadata.name, false);
 
         const box = new St.BoxLayout({ style_class: 'muse-panel-box' });
-        // Ícone próprio, embutido na extensão (icon.svg: balão de chat
-        // genérico, original, sem usar o logo da Meta). Não depende do
-        // tema de ícones do sistema, então aparece igual em qualquer
-        // instalação. Cai para um ícone genérico do tema se o arquivo
-        // não estiver lá.
+        // Bundled icon; fall back to a theme icon if missing.
         const iconFile = Gio.File.new_for_path(`${this.path}/icon.svg`);
         const icon = iconFile.query_exists(null)
             ? new St.Icon({
@@ -147,10 +122,6 @@ export default class MuseAssistantExtension extends Extension {
             this._settingsChangedId = null;
         }
         this._settings = null;
-        // Destrói explicitamente tudo que enable() criou, antes do
-        // indicador: os itens de menu e o rótulo são filhos do
-        // indicador/menu, mas o analisador do EGO (e a revisão)
-        // exige o destroy explícito de cada objeto criado.
         this._openItem?.destroy();
         this._browserItem?.destroy();
         this._aboutItem?.destroy();

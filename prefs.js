@@ -1,11 +1,4 @@
-/* Muse extension preferences (GNOME Shell 51)
- *
- * i18n: UI strings are in English in the code (msgid) and are
- * translated via Gettext. The Portuguese (pt_BR) translation
- * is in po/pt_BR.po, compiled to
- * locale/pt_BR/LC_MESSAGES/muse-assistant@koshnarek.com.mo.
- * The language shown follows the system language.
- */
+/* Muse extension preferences. */
 
 import Adw from 'gi://Adw';
 import Gio from 'gi://Gio';
