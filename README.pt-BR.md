@@ -11,93 +11,72 @@ e o rótulo e o menu atualizam na hora, sem reinstalar.
 
 ![Extensão Muse na barra superior do GNOME, com o menu aberto](screenshot.png)
 
-## O que faz
+O menu oferece:
 
-- Botão no painel com um balão de chat lilás (`icon.svg`, original, sem usar o logo da Meta)
-- Menu com:
-  - **Abrir {nome} — app**: janela própria do Chrome/Chromium (`--app=https://muse.ai`), sem abas; cai para o navegador padrão se nenhum Chrome/Chromium/Brave for encontrado
-  - **Abrir {nome} no navegador**: aba no navegador padrão
-  - **Sobre {nome}**
+- **Abrir {nome} — app**: janela própria do Chrome/Chromium
+  (`--app=https://muse.ai`), sem abas; cai para o navegador padrão se
+  nenhum Chrome/Chromium/Brave for encontrado
+- **Abrir {nome} no navegador**: aba no navegador padrão
+- **Sobre {nome}**
 
-## Instalar
+## Requisitos
 
-Requer GNOME Shell 51 (testado no Ubuntu 26.10).
+- GNOME Shell 51 (testado no Ubuntu 26.10)
+- Conta Muse logada no navegador (a extensão não guarda senha nem token:
+  só abre o site, onde o login já está salvo)
 
-```bash
-# a partir do zip de release, ou clonando este repo:
-unzip muse-assistant-gnome-shell.zip -d ~/.local/share/gnome-shell/extensions/muse-assistant@koshnarek.com
+## Instalação
+
+Pelo [extensions.gnome.org](https://extensions.gnome.org) (procure por
+"Muse") ou manualmente, a partir do zip de uma release:
+
+```sh
+gnome-extensions install --force muse-assistant-gnome-shell.zip
 glib-compile-schemas ~/.local/share/gnome-shell/extensions/muse-assistant@koshnarek.com/schemas/
 gnome-extensions enable muse-assistant@koshnarek.com
 ```
 
-Depois faça logout/login (ou reinicie o GNOME Shell) e configure o nome:
+(O passo do `glib-compile-schemas` só é necessário na instalação manual;
+o extensions.gnome.org faz isso por você.) Depois, faça logout e login
+(ou reinicie o GNOME Shell) e configure o nome nas preferências.
 
-```bash
-gnome-extensions prefs muse-assistant@koshnarek.com
+## Configurações
+
+Nas preferências da extensão você pode mudar:
+
+- **Nome do assistente** — o rótulo do botão e do menu (padrão: `Muse`).
+- **Abrir como app** — ligado, abre em janela própria; desligado, abre
+  numa aba do navegador padrão.
+
+### Por que o nome não vem da conta da Muse
+
+Não há API pública do assistente pessoal da Muse (muse.ai) que exponha
+o nome do assistente. A Meta Model API (`https://api.meta.ai/v1`) é uma
+API de inferência dos modelos Muse Spark/Wonder — serve para construir o
+próprio agente, não para ler a identidade do assistente pessoal de alguém.
+A extensão roda no GNOME Shell, sem login, então a configuração local via
+GSettings é o caminho padrão do GNOME para isso.
+
+## Desenvolvimento
+
+```sh
+make pack       # gera muse-assistant-gnome-shell.zip (upload no EGO)
+make install    # gera e instala localmente
+make check      # checa sintaxe JS, compila traduções e schema
+make clean      # remove arquivos gerados
 ```
 
-## Preferências
+As releases são geradas pelo workflow **Release** do GitHub Actions:
+suba a `version` no `metadata.json`, faça commit na `main` e execute o
+workflow. Ele cria a tag `v<version>`, gera o zip e publica uma Release
+no GitHub com o zip anexado, pronto para subir em
+<https://extensions.gnome.org/upload>.
 
-- **Nome do assistente**: o rótulo do botão e do menu (padrão: `Muse`)
-- **Abrir como app**: ligado, abre numa janela própria; desligado, abre numa aba
+## Traduções
 
-## Por que o nome não vem da conta da Muse
+As strings da interface estão em inglês no código e são traduzidas com
+Gettext. Português (pt_BR) já vem incluído; veja a pasta `po/`.
 
-Não há API pública do assistente pessoal da Muse (muse.ai) que exponha o
-nome do assistente. A Meta Model API (`https://api.meta.ai/v1`) é uma API de
-inferência para os modelos Muse Spark/Wonder — ela serve para construir o
-seu próprio agente, não para ler a identidade do assistente pessoal de
-alguém. A extensão roda no GNOME Shell, sem login, então a configuração
-local via GSettings é o caminho padrão do GNOME para isso.
+## Licença
 
-A extensão não guarda senha nem token: só abre o site no navegador, onde o
-login já está salvo.
-
-## Montar o pacote (build)
-
-```bash
-make pack       # gera muse-assistant-gnome-shell.zip (upload do EGO)
-make install    # gera o zip e instala localmente
-make check      # checa o JS, compila traduções e schema, roda o shexli se instalado
-make clean      # apaga os arquivos gerados
-```
-
-O zip exclui de propósito o `schemas/gschemas.compiled` — o EGO gera ele
-na instalação. Na instalação manual, rode o `glib-compile-schemas` na
-pasta `schemas/` instalada, como em “Instalar” acima.
-
-## Idiomas (i18n)
-
-A interface segue o idioma do sistema, via Gettext:
-
-- **Inglês** é o idioma-fonte: as strings estão em inglês no código
-- **Português (Brasil)** está traduzido em `po/pt_BR.po`; o `.mo` compilado
-  em `locale/pt_BR/LC_MESSAGES/muse-assistant@koshnarek.com.mo` é gerado na
-  hora de montar o pacote e não vai para o repo
-
-Para compilar as traduções (sem precisar do `msgfmt` instalado):
-
-```bash
-python3 tools/compile-translations.py
-```
-
-Para traduzir para outro idioma, copie `po/muse-assistant@koshnarek.com.pot`
-para `po/<idioma>.po`, traduza os `msgstr`, rode o script acima e o `.mo`
-gerado em `locale/<idioma>/LC_MESSAGES/` já é incluído no pacote.
-
-## Arquivos
-
-| Arquivo | Papel |
-| --- | --- |
-| `metadata.json` | Nome, UUID `muse-assistant@koshnarek.com`, Shell 51, schema de settings |
-| `extension.js` | Botão no painel e menu |
-| `prefs.js` | Preferências (nome do assistente, abrir como app) |
-| `stylesheet.css` | Visual do botão |
-| `icon.svg` | Balão de chat |
-| `screenshot.png` | Captura de tela usada neste README |
-| `schemas/org.gnome.shell.extensions.muse-assistant.gschema.xml` | Configurações (GSettings) |
-| `Makefile` | Monta o zip (`make pack`), instala (`make install`) e checa (`make check`) |
-| `locale/pt_BR/LC_MESSAGES/muse-assistant@koshnarek.com.mo` | Tradução pt_BR compilada (gerada, não vai para o repo) |
-| `po/` | Fontes de tradução (`.pot` + `pt_BR.po`) |
-| `tools/compile-translations.py` | Compila os `.po` em `.mo` sem precisar do `msgfmt` |
-
+GPL-2.0-or-later, como o próprio GNOME Shell.
