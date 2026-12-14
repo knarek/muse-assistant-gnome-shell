@@ -1,6 +1,6 @@
-# Muse — GNOME Shell Extension
+# <img src="icon.svg" width="52" align="center" alt="Ícone da extensão Muse"> Muse — GNOME Shell Extension
 
-[Read in English](README.md)
+[English](README.md) · **Português (Brasil)**
 
 Um botão na barra superior do GNOME que abre o chat da Muse (muse.ai).
 
